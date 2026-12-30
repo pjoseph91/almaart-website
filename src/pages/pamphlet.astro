@@ -1,0 +1,486 @@
+---
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2026 가톨릭심포니오케스트라 크리스마스 콘서트 3단 리플렛/팜플렛</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Serif+KR:wght@400;500;600;700&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+      body {
+        font-family: 'Pretendard', sans-serif;
+        background-color: #1a1a1a;
+        color: #222;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+      .font-cinzel {
+        font-family: 'Cinzel', serif;
+      }
+      .font-serif-kr {
+        font-family: 'Noto Serif KR', serif;
+      }
+      /* A4 Landscape 297mm x 210mm */
+      .sheet {
+        width: 297mm;
+        height: 210mm;
+        background: #fdfbf7;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        box-sizing: border-box;
+        position: relative;
+        overflow: hidden;
+        page-break-after: always;
+      }
+      .panel {
+        padding: 12mm 10mm;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        height: 100%;
+        border-right: 1px dashed rgba(180, 150, 90, 0.35);
+      }
+      .panel:last-child {
+        border-right: none;
+      }
+      .panel-tag {
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #8c734b;
+        font-weight: 600;
+        margin-bottom: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(140, 115, 75, 0.25);
+        padding-bottom: 3px;
+      }
+      .gold-text {
+        color: #9c7a3c;
+      }
+      .wine-text {
+        color: #721c24;
+      }
+      .navy-bg {
+        background: radial-gradient(circle at 50% 30%, #16243b 0%, #0d1624 100%);
+      }
+      .gold-border-box {
+        border: 1px solid rgba(180, 150, 90, 0.4);
+        background: rgba(255, 255, 255, 0.7);
+        padding: 10px 12px;
+        border-radius: 4px;
+      }
+      @media print {
+        body {
+          background: transparent !important;
+          padding: 0 !important;
+          gap: 0 !important;
+        }
+        .sheet {
+          box-shadow: none !important;
+          margin: 0 !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Controls / Action Bar -->
+    <div class="no-print bg-white/95 backdrop-blur px-8 py-4 rounded-xl shadow-lg flex flex-wrap items-center justify-between gap-6 max-w-[297mm] w-full text-sm border border-white/20">
+      <div>
+        <h1 class="text-base font-bold text-gray-900 flex items-center gap-2">
+          <span>2026 크리스마스 콘서트 3단 팜플렛 (A4 가로 앞뒤 2면)</span>
+        </h1>
+        <p class="text-xs text-gray-500 mt-0.5">인쇄(Ctrl+P) 시 'A4 가로, 여백 없음, 배경 그래픽 포함'으로 설정하면 실물 규격으로 바로 출력/PDF 저장됩니다.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="window.print()" class="px-5 py-2.5 bg-[#721c24] text-white font-medium rounded-lg hover:bg-[#5a141b] transition shadow-md flex items-center gap-2 text-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          인쇄 / PDF로 저장
+        </button>
+        <a href="/programs" class="px-4 py-2.5 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200 transition text-xs">
+          홈페이지로 이동
+        </a>
+      </div>
+    </div>
+
+    <!-- [SHEET 1: 바깥면 (Outer Side) - 펼쳤을 때: 왼쪽(안쪽 접힘/오케스트라) | 중앙(뒷표지/안내) | 오른쪽(앞표지)] -->
+    <div class="sheet">
+      <!-- 패널 1 (왼쪽): 안으로 접혀 들어가는 면 (단원 명단 & 오케스트라 소개) -->
+      <section class="panel bg-[#faf7f2]">
+        <div>
+          <div class="panel-tag">
+            <span>[1] INSIDE FLAP</span>
+            <span>단원 명단</span>
+          </div>
+          <div class="mt-2 text-center">
+            <span class="text-[9px] tracking-[0.25em] gold-text uppercase font-semibold">Catholic Symphony Orchestra</span>
+            <h2 class="font-serif-kr text-base font-bold text-gray-900 mt-0.5">한국가톨릭심포니오케스트라</h2>
+            <div class="w-8 h-[1px] bg-[#9c7a3c] mx-auto my-1.5 opacity-60"></div>
+          </div>
+          <p class="text-[9.5px] text-gray-600 leading-relaxed text-center px-1 mb-2.5 font-serif-kr">
+            음악을 통해 사랑과 평화의 메시지를 전하고, 문화예술을 통해 더 따뜻한 세상을 만들기 위해 창단된 순수 클래식 오케스트라입니다.
+          </p>
+
+          <!-- 단원 명단 리스트 -->
+          <div class="border-t border-b border-[#9c7a3c]/30 py-2 my-1 text-[8.5px] leading-tight space-y-1.5">
+            <div class="grid grid-cols-2 gap-x-2">
+              <div>
+                <span class="font-bold text-[#721c24]">Violin 1</span>
+                <span class="text-gray-500 text-[8px] ml-1">악장 유은영 / 수석 김예슬</span>
+                <p class="text-gray-700 mt-0.5">이영재 유연주 Jimmy Zhang 김혜진 정윤진 권시은 박상열 김지영</p>
+              </div>
+              <div>
+                <span class="font-bold text-[#721c24]">Violin 2</span>
+                <span class="text-gray-500 text-[8px] ml-1">수석 김미나</span>
+                <p class="text-gray-700 mt-0.5">이시연 고영덕 김이현 정은지 심진아 민슬기 박채령</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-2 pt-1 border-t border-gray-200">
+              <div>
+                <span class="font-bold text-[#721c24]">Viola</span>
+                <span class="text-gray-500 text-[8px] ml-1">수석 구정회</span>
+                <p class="text-gray-700 mt-0.5">박수연 장민경 윤태영 남정은 이준호</p>
+              </div>
+              <div>
+                <span class="font-bold text-[#721c24]">V. Cello</span>
+                <span class="text-gray-500 text-[8px] ml-1">수석 정희경</span>
+                <p class="text-gray-700 mt-0.5">김양희 서정원 이영우 홍주연</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-x-2 pt-1 border-t border-gray-200">
+              <div>
+                <span class="font-bold text-[#721c24]">C. Bass</span>
+                <span class="text-gray-500 text-[8px] ml-1">수석 박준건</span>
+                <p class="text-gray-700 mt-0.5">박유림 조혜현</p>
+              </div>
+              <div>
+                <span class="font-bold text-[#721c24]">Woodwind (목관)</span>
+                <p class="text-gray-700 mt-0.5">
+                  <b>Fl:</b> 정진영 문정은 김채원 / <b>Ob:</b> 강규민 박채영<br/>
+                  <b>Cl:</b> 조종현 양청하 / <b>Bn:</b> 김지혜 김자성 (C.Bn 신동근)
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-1 border-t border-gray-200">
+              <span class="font-bold text-[#721c24]">Brass & Percussion (금관·타악기)</span>
+              <p class="text-gray-700 mt-0.5">
+                <b>Trp:</b> 김나연 정윤서 / <b>Hn:</b> 이재권 최소원 이혜성 김수아<br/>
+                <b>Trb:</b> 신윤철 이동근 장요찬 / <b>Perc:</b> 박대순 홍성민 / <b>Key:</b> 김미양
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center pt-2 border-t border-gray-200">
+          <p class="text-[8px] text-gray-400">Copyright © 2026 Catholic Symphony Orchestra. All rights reserved.</p>
+        </div>
+      </section>
+
+      <!-- 패널 2 (중앙): 뒷표지 (오시는 길, 셔틀버스, 가톨릭문화원 소개) -->
+      <section class="panel bg-[#fbf9f5]">
+        <div>
+          <div class="panel-tag">
+            <span>[2] BACK COVER</span>
+            <span>오시는 길 · 안내</span>
+          </div>
+
+          <div class="text-center my-3">
+            <span class="text-[9px] tracking-[0.2em] gold-text uppercase font-semibold">CATHOLIC CULTURE CENTER</span>
+            <h2 class="font-serif-kr text-base font-bold text-gray-900 mt-0.5">가톨릭문화원 ALMA ART</h2>
+            <p class="text-[9px] text-[#721c24] mt-0.5">"건축이 된 기도, 예술이 된 복음"</p>
+          </div>
+
+          <!-- 장소 정보 카드 -->
+          <div class="gold-border-box text-[9px] space-y-2 text-gray-700 my-3">
+            <div>
+              <span class="font-bold text-[#721c24]">공연 장소</span>
+              <p class="mt-0.5 font-medium text-gray-900">가톨릭문화원 아트센터 실비아홀 (1·2층 456석)</p>
+              <p class="text-[8.5px] text-gray-500">경기도 김포시 하성면 월하로 970-18 (원산리 224-1)</p>
+            </div>
+
+            <div class="pt-2 border-t border-dashed border-[#9c7a3c]/30">
+              <span class="font-bold text-[#721c24]">무료 셔틀버스 운행 안내</span>
+              <p class="mt-0.5 text-gray-800">
+                <b>김포골드라인 장기역 3번 출구 앞</b><br/>
+                • 대기: <b>오후 1시 20분</b><br/>
+                • 출발: <b>오후 1시 30분 정각</b> (공연장 직행)
+              </p>
+              <p class="text-[8px] text-gray-500 mt-1">* 공연 종료 후 장기역 방면 귀가 셔틀버스가 운행됩니다.</p>
+            </div>
+
+            <div class="pt-2 border-t border-dashed border-[#9c7a3c]/30">
+              <span class="font-bold text-[#721c24]">관람 및 주차 안내</span>
+              <p class="mt-0.5 text-gray-700 leading-normal">
+                • 전석 무료 (사전 신청 및 당일 선착순 입장)<br/>
+                • 문화원 내 무료 주차장 완비
+              </p>
+            </div>
+          </div>
+
+          <!-- 문의 및 후원 박스 -->
+          <div class="p-2.5 bg-white border border-gray-200 rounded text-[8.5px] text-gray-600 space-y-1">
+            <div class="flex justify-between">
+              <span class="font-bold text-gray-800">대표 전화</span>
+              <span class="font-bold text-[#721c24]">1577-3217</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="font-bold text-gray-800">공식 홈페이지</span>
+              <span>www.koccc.kr</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="font-bold text-gray-800">유튜브 채널</span>
+              <span>가톨릭문화원 Alma Art</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center pt-2">
+          <p class="text-[8px] text-gray-400">천주교 인천교구 가톨릭문화원</p>
+        </div>
+      </section>
+
+      <!-- 패널 3 (오른쪽): 앞표지 (메인 커버) -->
+      <section class="panel navy-bg text-[#fdfbf7] p-8 text-center justify-between relative">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 50% 20%, #d4af37 0%, transparent 60%);"></div>
+
+        <div class="relative z-10 pt-2">
+          <div class="text-[10px] tracking-[0.3em] text-[#d4af37] font-semibold uppercase">2026 Christmas Concert</div>
+          <div class="w-12 h-[1px] bg-[#d4af37] mx-auto my-2 opacity-70"></div>
+          <p class="text-[10px] text-gray-300 font-serif-kr">천주교 인천교구 가톨릭문화원 ALMA ART</p>
+        </div>
+
+        <div class="relative z-10 my-auto py-6">
+          <div class="font-cinzel text-2xl md:text-3xl tracking-widest text-[#d4af37] mb-1 font-bold">MERRY CHRISTMAS</div>
+          <div class="text-xs tracking-[0.25em] text-gray-300 uppercase mb-4">Catholic Symphony Orchestra</div>
+
+          <h1 class="font-serif-kr text-xl md:text-2xl font-bold leading-tight text-white mb-2">
+            2026 가톨릭심포니오케스트라<br />
+            <span class="text-[#f1c40f]">크리스마스 콘서트</span>
+          </h1>
+
+          <div class="w-20 h-[1.5px] bg-[#d4af37] mx-auto my-4"></div>
+
+          <div class="text-xs text-gray-200 font-serif-kr space-y-1">
+            <p>지휘 <b class="text-white">우나이 우레초 주비야가</b></p>
+            <p>소프라노 <b class="text-white">김은경</b></p>
+            <p>연주 <b class="text-white">한국가톨릭심포니오케스트라</b></p>
+          </div>
+        </div>
+
+        <div class="relative z-10 border-t border-[#d4af37]/30 pt-3 text-[10px] text-gray-300 space-y-1">
+          <p class="font-bold text-[#d4af37] text-xs">2026. 12. 20 (일) 오후 3시</p>
+          <p>가톨릭문화원 아트센터 실비아홀</p>
+          <p class="text-[9px] text-gray-400">전석 무료 | 장기역 3번 출구 셔틀 운행</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- [SHEET 2: 안쪽면 (Inner Side) - 펼쳤을 때: 왼쪽(인사말 & 1부) | 중앙(2부 & 오케스트라) | 오른쪽(아티스트 프로필)] -->
+    <div class="sheet">
+      <!-- 패널 4 (왼쪽): 모시는 글 & 1부 프로그램 -->
+      <section class="panel bg-[#fdfbf7]">
+        <div>
+          <div class="panel-tag">
+            <span>[4] GREETING & PART 1</span>
+            <span>인사말 · 1부</span>
+          </div>
+
+          <!-- 인사말 -->
+          <div class="my-2 p-2.5 bg-[#f5efe6]/70 border-l-2 border-[#9c7a3c] rounded-r">
+            <div class="font-serif-kr font-bold text-xs text-[#721c24] mb-1">성탄의 기쁨을 함께하며</div>
+            <p class="font-serif-kr text-[8.5px] text-gray-700 leading-relaxed">
+              성탄의 기쁨과 다가올 새해의 설렘이 가득한 12월, 가톨릭심포니오케스트라가 여러분을 벅찬 감동의 여정으로 초대합니다.<br/>
+              추운 겨울밤, 무대를 채우는 소프라노의 맑은 음색과 오케스트라의 장엄한 울림이 여러분의 마음에 사랑과 평화, 그리고 새로운 희망의 빛을 환하게 밝혀주기를 소망합니다.
+            </p>
+          </div>
+
+          <!-- 프로그램 1부 -->
+          <div class="mt-3">
+            <div class="flex items-center gap-1.5 mb-2">
+              <span class="px-1.5 py-0.5 bg-[#721c24] text-white text-[8px] font-bold rounded">1부</span>
+              <h3 class="font-serif-kr text-xs font-bold text-gray-900">환희와 성탄의 축제</h3>
+            </div>
+
+            <div class="space-y-2 text-[8.5px]">
+              <!-- 곡 1 -->
+              <div class="border-b border-gray-100 pb-1.5">
+                <div class="flex items-baseline justify-between">
+                  <span class="font-bold text-gray-900">1. 〈피가로의 결혼〉 서곡</span>
+                  <span class="text-gray-400 text-[7.5px]">W. A. Mozart</span>
+                </div>
+                <p class="text-gray-500 text-[8px]">생동감 넘치는 리듬과 유려한 현악기의 질주로 성탄 축제의 경쾌한 문을 엽니다.</p>
+              </div>
+
+              <!-- 곡 2 -->
+              <div class="border-b border-gray-100 pb-1.5">
+                <div class="flex items-baseline justify-between">
+                  <span class="font-bold text-gray-900">2. 오라토리오 〈메시아〉 중 "시온의 딸아, 크게 기뻐하라"</span>
+                  <span class="text-gray-400 text-[7.5px]">G. F. Händel</span>
+                </div>
+                <p class="text-[#721c24] text-[8px] font-medium">협연: Soprano 김은경</p>
+                <p class="text-gray-500 text-[8px]">정교한 바로크 콜로라투라 기교로 구세주의 오심을 찬미하며 벅찬 기쁨을 노래합니다.</p>
+              </div>
+
+              <!-- 곡 3 -->
+              <div class="border-b border-gray-100 pb-1.5">
+                <div class="flex items-baseline justify-between">
+                  <span class="font-bold text-gray-900">3. 아베 마리아 (Ave Maria, D. 839)</span>
+                  <span class="text-gray-400 text-[7.5px]">F. Schubert</span>
+                </div>
+                <p class="text-[#721c24] text-[8px] font-medium">협연: Soprano 김은경</p>
+                <p class="text-gray-500 text-[8px]">깊은 서정과 경건함이 깃든 멜로디로 지친 마음에 따스한 성탄의 위로를 건넵니다.</p>
+              </div>
+
+              <!-- 곡 4 -->
+              <div>
+                <div class="flex items-baseline justify-between">
+                  <span class="font-bold text-gray-900">4. 오페라 〈로미오와 줄리엣〉 중 '줄리엣의 왈츠'</span>
+                  <span class="text-gray-400 text-[7.5px]">C. Gounod</span>
+                </div>
+                <p class="text-[#721c24] text-[8px] font-medium">협연: Soprano 김은경</p>
+                <p class="text-gray-500 text-[8px]">화려한 카덴차가 돋보이는 프랑스 리릭 아리아로 축제의 열기와 젊음의 환희를 노래합니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center pt-1 text-[8px] text-gray-400">
+          ALMA ART CHRISTMAS CONCERT
+        </div>
+      </section>
+
+      <!-- 패널 5 (중앙): 2부 프로그램 (베토벤 교향곡 5번 전악장 해설) -->
+      <section class="panel bg-[#fdfbf7]">
+        <div>
+          <div class="panel-tag">
+            <span>[5] PART 2</span>
+            <span>2부 교향곡</span>
+          </div>
+
+          <div class="mt-2">
+            <div class="flex items-center gap-1.5 mb-2">
+              <span class="px-1.5 py-0.5 bg-[#9c7a3c] text-white text-[8px] font-bold rounded">2부</span>
+              <h3 class="font-serif-kr text-xs font-bold text-gray-900">시련을 넘어선 위대한 승리의 찬가</h3>
+            </div>
+
+            <div class="p-3 bg-white border border-[#9c7a3c]/30 rounded shadow-sm mb-3">
+              <div class="text-[10px] font-bold text-[#721c24]">L. v. Beethoven</div>
+              <h4 class="font-serif-kr text-sm font-bold text-gray-900 mt-0.5">교향곡 제5번 다단조 작품 67 ‘운명’ (전악장)</h4>
+              <p class="text-[8px] text-gray-400 uppercase tracking-wider mt-0.5">Symphony No. 5 in C minor, Op. 67</p>
+
+              <p class="text-[8.5px] text-gray-700 leading-relaxed mt-2 font-serif-kr">
+                어둠과 시련을 뚫고 찬란한 빛을 쟁취하는 인류 음악사의 가장 웅장한 서사시입니다. '운명의 동기'로 시작하여 고난을 극복하고, 4악장에서 폭발하는 벅찬 승리의 찬가는 다가오는 새해를 맞이하는 모두에게 강인한 용기와 희망을 선사합니다.
+              </p>
+            </div>
+
+            <!-- 악장별 구조 요약 -->
+            <div class="space-y-1.5 text-[8.5px] px-1">
+              <div class="flex items-start gap-2">
+                <span class="font-bold text-[#9c7a3c] shrink-0">제1악장</span>
+                <div>
+                  <span class="font-semibold text-gray-800">Allegro con brio</span>
+                  <p class="text-gray-500 text-[8px]">문을 두드리는 운명의 동기와 긴박감 넘치는 전개</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="font-bold text-[#9c7a3c] shrink-0">제2악장</span>
+                <div>
+                  <span class="font-semibold text-gray-800">Andante con moto</span>
+                  <p class="text-gray-500 text-[8px]">우아한 선율 속에 깃든 깊은 서정과 숭고한 영웅적 기상</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="font-bold text-[#9c7a3c] shrink-0">제3악장</span>
+                <div>
+                  <span class="font-semibold text-gray-800">Scherzo. Allegro</span>
+                  <p class="text-gray-500 text-[8px]">어둠 속에서 꿈틀거리는 긴장과 4악장으로 쉼 없이 이어지는 신비로운 연결</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="font-bold text-[#9c7a3c] shrink-0">제4악장</span>
+                <div>
+                  <span class="font-semibold text-gray-800">Allegro - Presto</span>
+                  <p class="text-gray-500 text-[8px]">트롬본과 피콜로가 가세하며 터져 나오는 눈부신 환희와 영원한 승리의 찬가</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center pt-2 border-t border-gray-100">
+          <p class="text-[8px] text-[#721c24] font-medium">연주: 한국가톨릭심포니오케스트라 (지휘 우나이 우레초)</p>
+        </div>
+      </section>
+
+      <!-- 패널 6 (오른쪽): 출연진 프로필 (지휘자 & 소프라노) -->
+      <section class="panel bg-[#fdfbf7]">
+        <div>
+          <div class="panel-tag">
+            <span>[6] ARTISTS PROFILE</span>
+            <span>출연진 소개</span>
+          </div>
+
+          <!-- 지휘자 프로필 -->
+          <div class="my-2 border-b border-gray-200 pb-2.5">
+            <div class="flex items-baseline justify-between mb-1">
+              <h3 class="font-serif-kr text-xs font-bold text-gray-900">지휘 | 우나이 우레초 주비야가</h3>
+              <span class="text-[8px] text-gray-400">Unai Urrecho Zubillaga</span>
+            </div>
+            <p class="text-[8px] text-[#9c7a3c] font-medium italic mb-1.5">
+              "섬세하고 강렬한 리더십으로 무대를 압도하는 마에스트로"
+            </p>
+            <div class="text-[8px] text-gray-600 space-y-1 leading-snug">
+              <p>• <b>소속:</b> 소리얼 필하모닉 오케스트라 음악감독, 사이공 필하모닉 오케스트라 음악감독</p>
+              <p>• <b>학력:</b> 폴란드 쇼팽대학교 오케스트라·오페라 지휘 박사 및 석사 취득</p>
+              <p>• <b>주요경력:</b> 바스크 국립, 베트남 사이공 필하모닉, KBS교향악단, 대전·성남·춘천시립교향악단 등 국내외 유수 오케스트라 지휘 / 오페라 〈피가로의 결혼〉, 〈돈 조반니〉, 〈아이다〉, 〈라 트라비아타〉, 〈카르멘〉, 〈라 보엠〉 등 다수 지휘</p>
+            </div>
+          </div>
+
+          <!-- 소프라노 프로필 -->
+          <div class="my-2">
+            <div class="flex items-baseline justify-between mb-1">
+              <h3 class="font-serif-kr text-xs font-bold text-gray-900">소프라노 | 김은경</h3>
+              <span class="text-[8px] text-gray-400">Soprano</span>
+            </div>
+            <p class="text-[8px] text-[#9c7a3c] font-medium italic mb-1.5">
+              "맑은 음색과 깊은 감성으로 마음을 울리는 성악가"
+            </p>
+            <div class="text-[8px] text-gray-600 space-y-1 leading-snug">
+              <p>• <b>학력:</b> 이태리 밀라노 베르디 국립음악원 최고연주자과정 만점 졸업</p>
+              <p>• <b>수상:</b> 이태리 Catania Vincenzo Bellini 국제성악콩쿨 1위 및 다수 국제콩쿨 입상</p>
+              <p>• <b>주요경력:</b> 오페라 〈라 보엠〉, 〈라 트라비아타〉, 〈토스카〉, 〈투란도트〉 및 창작오페라 주역 / 오라토리오 〈천지창조〉, 〈메시아〉 솔리스트 협연 / 군포프라임필, 경남로얄필 등 국내 주요 오케스트라 협연</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center pt-1 text-[8px] text-gray-400">
+          가톨릭문화원 아트센터 실비아홀
+        </div>
+      </section>
+    </div>
+
+  </body>
+</html>

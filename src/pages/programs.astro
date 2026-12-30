@@ -1,40 +1,159 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const concerts = [
+  {
+    id: 'concert-2027-01-03',
+    title: '김수연의 클래식포유',
+    subtitle: '솔제임, 다시 희망',
+    tags: ['상설공연', '전석 무료'],
+    date: '2027년 1월 3일(일) 오후 2시',
+    place: '가톨릭문화원 아트센터 실비아홀',
+    cast: '바이올린 이영표 · 피아노 김지혜',
+    program: [
+      'Bach | Partita no.2 Chaconne',
+      'Mozart | Violin Sonata KV 301',
+      'Ysaÿe | Sonata No.3 Ballade',
+    ],
+    note: '오후 2시 미사 후 공연이 시작됩니다.',
+    poster: '/images/upcoming-2027-01-03-poster.jpg',
+    posterAlt: '김수연의 클래식포유 포스터',
+    programImg: '/images/upcoming-2027-01-03-program.jpg',
+    programAlt: '김수연의 클래식포유 프로그램',
+  },
+  {
+    id: 'concert-2027-01-10',
+    title: '겨울, 불꽃을 품은 세 개의 선율',
+    subtitle: '',
+    tags: ['특별 연주회', '전석 무료'],
+    date: '2027년 1월 10일(일) 오후 2시',
+    place: '가톨릭문화원 아트센터 실비아홀',
+    cast: '바이올린 지미 장 · 첼로 크리스토퍼 황 · 피아노 주희정',
+    program: [
+      'Beethoven | Piano Trio in Eb major op.1 no.1',
+      'Mendelssohn | Piano Trio no.2 in C minor op.66',
+      'Piazzolla | Invierno Porteño',
+    ],
+    note: '오후 2시 미사 후 공연이 시작됩니다.',
+    poster: '/images/upcoming-2027-01-10-poster.jpg',
+    posterAlt: '겨울, 불꽃을 품은 세 개의 선율 포스터',
+    programImg: '/images/upcoming-2027-01-10-program.jpg',
+    programAlt: '겨울, 불꽃을 품은 세 개의 선율 프로그램',
+  },
+];
 ---
 <Layout title="프로그램 · 가톨릭문화원 ALMA ART">
-  <section class="max-w-5xl mx-auto px-6 py-20">
+  <section class="max-w-5xl mx-auto px-6 pt-12 md:pt-14 pb-20">
     <div class="text-wine text-xs tracking-[0.3em] font-semibold mb-3">PROGRAMS</div>
     <h1 class="serif text-4xl md:text-5xl mb-12">공연 · 전시 · 미사</h1>
 
-    <div class="space-y-8">
-      <article class="p-8 bg-white border border-ink/5 shadow-sm">
-        <div class="text-gold text-xs tracking-widest mb-2">CHAMBER ORCHESTRA</div>
-        <h2 class="serif text-2xl mb-3">한국가톨릭챔버오케스트라 정기연주회</h2>
-        <p class="text-ink/70">1998년 이래 이어져 온 정기연주회. 2026년 9월 제60회 정기연주회 개최.</p>
-      </article>
+    <section id="upcoming" class="scroll-mt-28 mb-16">
+      <div class="text-gold text-xs tracking-widest mb-2">UPCOMING MASS & PERFORMANCES</div>
+      <h2 class="serif text-3xl md:text-4xl mb-6">다가오는 미사와 공연</h2>
 
-      <article class="p-8 bg-white border border-ink/5 shadow-sm">
-        <div class="text-gold text-xs tracking-widest mb-2">KCCFF · SINCE 2014</div>
-        <h2 class="serif text-2xl mb-3">한국가톨릭어린이영화제</h2>
-        <p class="text-ink/70">한국교회 최초의 어린이영화제. 2014년 창설, 초등학생 대상.</p>
-      </article>
+      {concerts.map((c) => (
+        <article id={c.id} class="scroll-mt-28 bg-white border border-ink/10 shadow-md overflow-hidden mb-8">
+          <div class="grid md:grid-cols-12 gap-0">
+            <div class="md:col-span-5 bg-ink/5 p-4 flex flex-col justify-center items-center gap-4 border-b md:border-b-0 md:border-r border-ink/10">
+              <img src={c.poster} alt={c.posterAlt} class="w-full max-w-sm h-auto shadow-sm object-contain" />
+              <img src={c.programImg} alt={c.programAlt} class="w-full max-w-sm h-auto shadow-sm object-contain" />
+            </div>
+            <div class="md:col-span-7 p-6 md:p-8 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-3">
+                  {c.tags.map((t, ti) => (
+                    <span class={ti === 0 ? "px-2.5 py-1 bg-wine text-ivory text-xs font-semibold tracking-wider" : "px-2.5 py-1 bg-gold/20 text-ink text-xs font-medium"}>{t}</span>
+                  ))}
+                </div>
+                <h3 class="serif text-2xl md:text-3xl text-ink leading-snug mb-3">
+                  {c.title}{c.subtitle && <><br /><span class="text-wine">〈{c.subtitle}〉</span></>}
+                </h3>
+                <div class="space-y-2.5 text-sm text-ink/85 border-y border-ink/10 py-4 mb-6 mt-4">
+                  <div class="flex flex-col sm:flex-row sm:items-center">
+                    <span class="w-24 font-semibold text-wine shrink-0">일시</span>
+                    <span>{c.date}</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:items-center">
+                    <span class="w-24 font-semibold text-wine shrink-0">장소</span>
+                    <span>{c.place}</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:items-center">
+                    <span class="w-24 font-semibold text-wine shrink-0">출연</span>
+                    <span>{c.cast}</span>
+                  </div>
+                  <div class="flex flex-col sm:flex-row">
+                    <span class="w-24 font-semibold text-wine shrink-0">프로그램</span>
+                    <ul class="space-y-1 list-disc list-inside">
+                      {c.program.map((p) => <li>{p}</li>)}
+                    </ul>
+                  </div>
+                  <div class="flex flex-col sm:flex-row sm:items-center">
+                    <span class="w-24 font-semibold text-wine shrink-0">관람료</span>
+                    <span class="font-bold text-wine">전석 무료</span>
+                  </div>
+                </div>
+                <p class="text-xs text-ink/60 mb-4">※ {c.note}</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                <div class="flex flex-wrap gap-4 text-sm">
+                  <a href="/reservations" class="px-5 py-2.5 bg-wine text-ivory font-medium hover:bg-wine/90 transition text-sm">참석·공연신청 바로가기 →</a>
+                  <a href="tel:1577-3217" class="px-5 py-2.5 border border-ink/20 hover:border-wine hover:text-wine transition text-sm">문의 1577-3217</a>
+                </div>
+                <span class="text-xs text-ink/50">ALMA ART 가톨릭문화원</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
 
-      <article class="p-8 bg-white border border-ink/5 shadow-sm">
-        <div class="text-gold text-xs tracking-widest mb-2">ALMA ART FILM</div>
-        <h2 class="serif text-2xl mb-3">알마아트 영화 제작</h2>
-        <p class="text-ink/70">《사랑이 이긴다》(2015) · 《탄생》(2022) 등 제작·제작 참여.</p>
-      </article>
+      <div class="p-6 bg-white border border-ink/5 shadow-sm text-sm text-ink/70">
+        <p class="leading-relaxed">추가 공연 및 주일 미사 일정은 확정되는 대로 지속적으로 업데이트됩니다. 단체 피정 및 공간 대관 문의는 사무국(1577-3217)으로 문의해 주세요.</p>
+      </div>
+    </section>
 
-      <article class="p-8 bg-white border border-ink/5 shadow-sm">
-        <div class="text-gold text-xs tracking-widest mb-2">HYMN</div>
-        <h2 class="serif text-2xl mb-3">성가집 《거룩한 기쁨》</h2>
-        <p class="text-ink/70">2014년 발간. 총 850곡 · 국내 최초 수록곡 전곡 저작권 승인.</p>
-      </article>
-    </div>
+    <section id="regular-programs" class="scroll-mt-28 mb-16">
+      <div class="text-gold text-xs tracking-widest mb-2">REGULAR PROGRAMS</div>
+      <h2 class="serif text-3xl md:text-4xl mb-8">정기프로그램</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <article class="p-6 bg-white border border-ink/5 shadow-sm">
+          <div class="text-gold text-xs tracking-widest mb-2">1주차</div>
+          <h3 class="serif text-2xl">김수연의 클래식포유</h3>
+        </article>
+        <article class="p-6 bg-white border border-ink/5 shadow-sm">
+          <div class="text-gold text-xs tracking-widest mb-2">2주차</div>
+          <h3 class="serif text-2xl">외부초청프로그램</h3>
+        </article>
+        <article class="p-6 bg-white border border-ink/5 shadow-sm">
+          <div class="text-gold text-xs tracking-widest mb-2">3주차</div>
+          <h3 class="serif text-2xl">김시연의 힐링콘서트</h3>
+        </article>
+        <article class="p-6 bg-white border border-ink/5 shadow-sm">
+          <div class="text-gold text-xs tracking-widest mb-2">4주차</div>
+          <h3 class="serif text-2xl">정겨운의 우리음악</h3>
+        </article>
+        <article class="p-6 bg-white border border-ink/5 shadow-sm">
+          <div class="text-gold text-xs tracking-widest mb-2">5주차</div>
+          <h3 class="serif text-2xl">송기창의 감성스케치</h3>
+        </article>
+      </div>
+    </section>
 
-    <div class="mt-16 p-8 bg-sage/10 border-l-4 border-sage">
-      <div class="text-sage font-semibold text-sm mb-2">📌 안내</div>
-      <p class="text-ink/70 text-sm">개별 프로그램 일정과 참가 신청은 <a href="/reservations" class="text-wine underline">예약·신청</a> 페이지 또는 대표번호 <b>1577-3217</b>로 문의해 주세요.</p>
+    <section id="decolores-exhibition" class="scroll-mt-28 mb-16">
+      <div class="text-gold text-xs tracking-widest mb-2">DE COLORES GALLERY · 2F</div>
+      <h2 class="serif text-3xl md:text-4xl mb-5">데꼴로레스(2층 갤러리) 전시안내</h2>
+      <div class="p-8 bg-white border border-ink/5 shadow-sm">
+        <p class="text-ink/70 leading-relaxed">데꼴로레스는 아트센터 2층 로비에 자리한 상설 갤러리로, 미술·공예 작품 전시가 열려.</p>
+        <p class="mt-4 text-sm text-ink/60">현재 전시 일정과 관람 안내는 사무국에 문의해 주세요.</p>
+        <div class="mt-5 flex flex-wrap gap-5 text-sm">
+          <a href="/spaces" class="text-wine underline">공간 안내 →</a>
+          <a href="tel:1577-3217" class="text-wine underline">사무국 1577-3217</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="p-8 bg-sage/10 border-l-4 border-sage">
+      <div class="text-sage font-semibold text-sm mb-2">안내</div>
+      <p class="text-ink/70 text-sm">개별 프로그램 일정과 참가 신청은 <a href="/reservations" class="text-wine underline">공연신청</a> 페이지 또는 대표번호 <b>1577-3217</b>로 문의해 주세요.</p>
     </div>
   </section>
 </Layout>

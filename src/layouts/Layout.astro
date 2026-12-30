@@ -23,8 +23,9 @@ const { title, description = "가톨릭문화원 ALMA ART — 건축이 된 기�
     <!-- Header -->
     <header class="sticky top-0 z-40 bg-ivory/85 backdrop-blur border-b border-ink/5">
       <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="/" class="serif text-xl tracking-tight">
-          <span class="text-wine">가톨릭</span>문화원 ALMA ART
+        <a href="/" class="serif text-xl tracking-tight flex items-center gap-3" aria-label="가톨릭문화원 홈">
+          <img src="/images/cultural-center-symbol.png" alt="" class="h-6 w-auto object-contain" />
+          <span><span class="text-wine">가톨릭</span>문화원 ALMA ART</span>
         </a>
         
         <!-- Desktop Navigation -->
@@ -32,7 +33,7 @@ const { title, description = "가톨릭문화원 ALMA ART — 건축이 된 기�
           <a href="/about" class="hover:text-wine transition">소개</a>
           <a href="/spaces" class="hover:text-wine transition">공간</a>
           <a href="/programs" class="hover:text-wine transition">프로그램</a>
-          <a href="/reservations" class="hover:text-wine transition">예약·신청</a>
+          <a href="/reservations" class="hover:text-wine transition">공연신청</a>
           <a href="/support" class="hover:text-wine transition">후원</a>
           <a href="/contact" class="hover:text-wine transition">오시는 길</a>
         </nav>
@@ -50,8 +51,21 @@ const { title, description = "가톨릭문화원 ALMA ART — 건축이 된 기�
         <div class="max-w-6xl mx-auto px-6 py-4 space-y-3">
           <a href="/about" class="block py-2 hover:text-wine transition text-sm">소개</a>
           <a href="/spaces" class="block py-2 hover:text-wine transition text-sm">공간</a>
-          <a href="/programs" class="block py-2 hover:text-wine transition text-sm">프로그램</a>
-          <a href="/reservations" class="block py-2 hover:text-wine transition text-sm">예약·신청</a>
+          <details name="primary-nav-submenu" class="text-sm">
+            <summary class="cursor-pointer py-2 font-semibold hover:text-wine">프로그램</summary>
+            <div class="pl-4">
+              <a href="/programs#upcoming" class="block py-2 hover:text-wine transition">다가오는 미사와 공연</a>
+              <a href="/programs#regular-programs" class="block py-2 hover:text-wine transition">정기프로그램</a>
+              <a href="/programs#decolores-exhibition" class="block py-2 hover:text-wine transition">데꼴로레스(2층 갤러리)전시안내</a>
+            </div>
+          </details>
+          <details name="primary-nav-submenu" class="text-sm">
+            <summary class="cursor-pointer py-2 font-semibold hover:text-wine">공연신청</summary>
+            <div class="pl-4">
+              <a href="/reservations#performance-rental" class="block py-2 hover:text-wine transition">공연·대관 신청</a>
+              <a href="/reservations#group-retreat" class="block py-2 hover:text-wine transition">단체피정 신청</a>
+            </div>
+          </details>
           <a href="/support" class="block py-2 hover:text-wine transition text-sm">후원</a>
           <a href="/contact" class="block py-2 hover:text-wine transition text-sm">오시는 길</a>
         </div>

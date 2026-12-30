@@ -1,63 +1,128 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+// ── 다가올 공연 (네모칸 두 개) ──
+// 포스터 파일을 public/images/ 에 넣고 image 경로만 바꾸면 바로 표시됩니다.
+const upcomingShows = [
+  { image: '/images/upcoming-2027-01-03-poster.jpg', title: '김수연의 클래식포유 포스터', href: '/programs#upcoming' },
+  { image: '/images/upcoming-2027-01-03-program.jpg', title: '김수연의 클래식포유 프로그램', href: '/programs#upcoming' },
+];
+
+// ── 두 달 캘린더 일정 (date: YYYY-MM-DD) ──
+const schedule = [
+  { date: '2027-01-03', title: '김수연의 클래식포유', href: '/programs#concert-2027-01-03' },
+  { date: '2027-01-10', title: '겨울, 불꽃을 품은 세 개의 선율', href: '/programs#concert-2027-01-10' },
+  { date: '2027-01-17', title: '류지현 아나운서의 토크콘서트' },
+];
+
+// 오늘(한국시간) 기준 두 달 창. 25일 이후엔 다음 달부터 시작.
+const now = new Date();
+const kst = new Date(now.getTime() + 9 * 3600 * 1000);
+let y = kst.getUTCFullYear();
+let m = kst.getUTCMonth() + 1;
+if (kst.getUTCDate() >= 25) {
+  m += 1;
+  if (m > 12) { m = 1; y += 1; }
+}
+const months = m === 12 ? [{ y, m }, { y: y + 1, m: 1 }] : [{ y, m }, { y, m: m + 1 }];
+const monthView = months.map(({ y, m }) => ({
+  label: y + '. ' + m + '월',
+  events: schedule
+    .filter((e) => {
+      const [ey, em] = e.date.split('-').map(Number);
+      return ey === y && em === m;
+    })
+    .map((e) => {
+      const [, em, ed] = e.date.split('-').map(Number);
+      return { ...e, md: em + '/' + ed };
+    }),
+}));
 ---
 <Layout title="가톨릭문화원 ALMA ART">
 
   <!-- Hero -->
-  <section class="relative min-h-[80vh] flex items-center overflow-hidden">
+  <section class="relative overflow-hidden border-b border-ink/5">
     <div class="absolute inset-0 bg-gradient-to-br from-ivory via-ivory to-sage/20"></div>
     <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(circle at 20% 30%, var(--color-wine) 0%, transparent 40%), radial-gradient(circle at 80% 70%, var(--color-gold) 0%, transparent 40%);"></div>
 
-    <div class="relative max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-5 gap-12 items-center">
-      <div class="md:col-span-3">
-        <div class="text-wine text-sm tracking-[0.3em] mb-6 font-semibold">SINCE 1998 · 천주교 인천교구</div>
-        <h1 class="serif text-4xl md:text-6xl leading-tight tracking-tight mb-8">
+    <div class="relative max-w-[1400px] mx-auto px-6 py-14 md:py-20 grid lg:grid-cols-12 gap-10 items-start">
+      <!-- Left: slogan + upcoming -->
+      <div class="lg:col-span-8">
+        <div class="text-wine text-sm tracking-[0.3em] mb-4 font-semibold">SINCE 1998 · 천주교 인천교구</div>
+        <h1 class="serif text-xl md:text-2xl leading-tight tracking-tight mb-10">
           건축이 된 기도,<br />
           <span class="text-wine">예술이 된 복음.</span>
         </h1>
-        <p class="text-lg md:text-xl text-ink/75 leading-relaxed max-w-xl mb-10">
-          가톨릭문화원 ALMA ART 아트센터에서 미사와 공연·전시가 열립니다.
-        </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="/programs" class="px-8 py-4 bg-wine text-ivory font-medium hover:bg-wine/90 transition">다가오는 프로그램</a>
-          <a href="/reservations" class="px-8 py-4 border border-ink/20 hover:border-wine hover:text-wine transition">예약·신청</a>
+
+        <div class="text-gold text-xs tracking-widest mb-2">UPCOMING</div>
+        <h2 class="serif text-base md:text-lg mb-4">다가올 공연</h2>
+        <div class="grid grid-cols-2 gap-6">
+          {upcomingShows.map((s) => (
+            <a href={s.href} class="group block aspect-square bg-white border border-ink/10 shadow-sm overflow-hidden">
+              {s.image ? (
+                <img src={s.image} alt={s.title} class="w-full h-full object-contain bg-ink/5 group-hover:scale-[1.02] transition duration-500" />
+              ) : (
+                <span class="w-full h-full flex items-center justify-center text-ink/30 text-xs tracking-widest">포스터 준비 중</span>
+              )}
+            </a>
+          ))}
         </div>
       </div>
 
-      <div class="md:col-span-2">
-        <div class="bg-ink shadow-2xl overflow-hidden">
-          <div class="flex items-center justify-between px-5 py-3 text-ivory text-xs tracking-widest">
-            <span class="text-gold">CATHOLIC CULTURE CENTER · YOUTUBE</span>
-            <span class="text-ivory/50">ALMA ART</span>
+      <!-- Right: two-month calendar -->
+      <aside class="lg:col-span-4">
+        <div class="bg-white border border-ink/10 shadow-md">
+          <div class="flex items-end justify-between px-5 py-4 border-b border-ink/10">
+            <div>
+              <div class="text-gold text-[10px] tracking-[0.3em] font-semibold mb-1">CALENDAR</div>
+              <div class="serif text-xl">다가올 일정</div>
+            </div>
+            <a href="/programs#upcoming" class="text-wine text-sm hover:underline">전체 일정 →</a>
           </div>
-          <div class="aspect-video">
-            <iframe
-              class="w-full h-full"
-              src="https://www.youtube.com/embed/rIfLNgp2eDE"
-              title="가톨릭문화원 ALMA ART 유튜브"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
+          <div class="divide-y divide-ink/10">
+            {monthView.map((mo) => (
+              <div class="px-5 py-4">
+                <div class="serif text-lg text-wine mb-2">{mo.label}</div>
+                {mo.events.length > 0 ? (
+                  <ul class="divide-y divide-ink/5">
+                    {mo.events.map((ev) => (
+                      <li class="flex items-center gap-3 text-sm">
+                        {ev.href ? (
+                          <a href={ev.href} class="group flex flex-1 items-center gap-3 py-2.5 hover:text-wine transition">
+                            <span class="serif text-base w-12 shrink-0 text-wine group-hover:underline">{ev.md}</span>
+                            <span class="text-ink/80 group-hover:text-wine">{ev.title}</span>
+                            <span class="ml-auto text-ink/30 group-hover:text-wine">→</span>
+                          </a>
+                        ) : (
+                          <span class="flex flex-1 items-center gap-3 py-2.5">
+                            <span class="serif text-base w-12 shrink-0 text-ink">{ev.md}</span>
+                            <span class="text-ink/80">{ev.title}</span>
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p class="text-sm text-ink/40 py-2">일정 준비 중</p>
+                )}
+              </div>
+            ))}
           </div>
-          <a href="https://www.youtube.com/channel/UC2DFlrmRnNpsMAtaicFeibg" target="_blank" rel="noopener" class="block px-5 py-3 text-sm text-ivory/70 hover:text-gold transition">
-            문화원 유튜브 채널 바로가기 →
-          </a>
         </div>
-      </div>
+      </aside>
     </div>
   </section>
 
   <div class="divider-gold my-4 max-w-6xl mx-auto"></div>
 
   <!-- Latest video from YouTube -->
-  <section class="max-w-6xl mx-auto px-6 py-20">
+  <section class="max-w-6xl mx-auto px-6 pt-12 md:pt-14 pb-20">
     <div class="grid md:grid-cols-3 gap-10 items-start">
       <div class="md:col-span-1">
         <div class="text-wine text-xs tracking-[0.3em] font-semibold mb-3">ONLINE MASS & CONCERT</div>
-        <h2 class="serif text-3xl leading-tight mb-4">실비아홀에서<br />온라인으로 만나는<br />미사와 공연</h2>
+        <h2 class="serif text-3xl leading-tight mb-4">지나간 공연<br />다시보기</h2>
         <p class="text-ink/70 leading-relaxed mb-6">
-          유튜브 <b>가톨릭문화원 Alma Art</b> 채널에서 주일 미사와 정기연주회를 상시 송출합니다.
+          유튜브 <b>가톨릭문화원 Alma Art</b> 채널의 최신 주일 미사와 공연 영상입니다.
         </p>
         <a href="https://www.youtube.com/channel/UC2DFlrmRnNpsMAtaicFeibg" target="_blank" rel="noopener" class="inline-block px-6 py-3 border border-wine text-wine hover:bg-wine hover:text-ivory transition text-sm">
           채널 전체 보기 →
@@ -66,8 +131,8 @@ import Layout from '../layouts/Layout.astro';
       <div class="md:col-span-2 aspect-video bg-ink shadow-2xl">
         <iframe
           class="w-full h-full"
-          src="https://www.youtube.com/embed/CAErOOmGIQs"
-          title="가톨릭문화원 ALMA ART 라이브"
+          src="https://www.youtube.com/embed/LQrSijfi0L8"
+          title="가톨릭 문화원 예수, 마리아, 요셉의 성가정 축일(가정 성화 주간)미사와 송년 음악회"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>

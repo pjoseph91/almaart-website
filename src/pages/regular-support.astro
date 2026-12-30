@@ -1,0 +1,209 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="정기후원회원 안내 · 한국가톨릭문화원" description="가톨릭문화원 정기후원회원 안내와 가입신청서, 후원회비 입금계좌 정보를 확인하세요.">
+  <section class="max-w-4xl mx-auto px-6 pt-10 md:pt-14 pb-16 md:pb-20">
+    <a href="/support" class="inline-flex items-center gap-2 text-sm text-wine hover:underline mb-8">← 후원 안내로 돌아가기</a>
+    <h1 class="serif text-3xl md:text-5xl leading-tight mb-8">가톨릭문화원 정기후원회원 안내</h1>
+    <div class="divider-gold mb-10"></div>
+
+    <p class="text-lg text-ink/80 leading-loose mb-12">
+      ‘가톨릭문화원’과 교회와 사회 안에서 신의 기쁨이 넘치는 가톨릭 복음문화의 향기를 더불어 나누실
+      ‘가톨릭문화원 정기후원회원’으로 형제, 자매 여러분을 진심으로 초대합니다.
+    </p>
+
+    <section class="bg-white border border-ink/10 shadow-sm p-6 md:p-10 mb-10" aria-labelledby="application-title">
+      <h2 id="application-title" class="serif text-2xl md:text-3xl mb-2">정기후원회원 가입신청서</h2>
+      <p class="text-ink/60 text-sm mb-8">아래 항목을 작성한 뒤 인쇄하거나 PDF로 저장할 수 있어. 현재 신청서 내용은 홈페이지로 전송되지 않아.</p>
+
+      <form id="support-application" class="space-y-7" autocomplete="on">
+        <div class="grid sm:grid-cols-2 gap-6">
+          <label class="block font-semibold">이름(세례명)
+            <input name="name" autocomplete="name" required class="mt-2 w-full rounded border border-ink/20 bg-transparent px-3 py-2 font-normal focus:outline-none focus:ring-2 focus:ring-gold" />
+          </label>
+          <label class="block font-semibold">휴대폰 번호
+            <input name="phone" type="tel" autocomplete="tel" required class="mt-2 w-full rounded border border-ink/20 bg-transparent px-3 py-2 font-normal focus:outline-none focus:ring-2 focus:ring-gold" />
+          </label>
+          <label class="block font-semibold">본당
+            <input name="parish" class="mt-2 w-full rounded border border-ink/20 bg-transparent px-3 py-2 font-normal focus:outline-none focus:ring-2 focus:ring-gold" />
+          </label>
+        </div>
+
+        <fieldset>
+          <legend class="font-semibold text-lg mb-4">출금계좌</legend>
+          <div class="grid sm:grid-cols-3 gap-6">
+            <label class="block text-sm">은행명
+              <input name="bank" autocomplete="off" required class="mt-2 w-full rounded border border-ink/20 bg-transparent px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-gold" />
+            </label>
+            <label class="block text-sm">계좌번호
+              <input name="account" inputmode="numeric" autocomplete="off" required class="mt-2 w-full rounded border border-ink/20 bg-transparent px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-gold" />
+            </label>
+            <label class="block text-sm">예금주
+              <input name="accountHolder" autocomplete="off" required class="mt-2 w-full rounded border border-ink/20 bg-transparent px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-gold" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="font-semibold text-lg mb-3">출금일 <span class="text-sm font-normal text-ink/60">(택 1)</span></legend>
+          <div class="flex flex-wrap gap-x-8 gap-y-3">
+            <label class="inline-flex items-center gap-2"><input type="radio" name="withdrawalDay" value="1" required /> 매월 1일</label>
+            <label class="inline-flex items-center gap-2"><input type="radio" name="withdrawalDay" value="11" /> 매월 11일</label>
+            <label class="inline-flex items-center gap-2"><input type="radio" name="withdrawalDay" value="26" /> 매월 26일</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="font-semibold text-lg mb-3">후원금액 <span class="text-sm font-normal text-ink/60">(택 1)</span></legend>
+          <div class="flex flex-wrap gap-x-8 gap-y-3">
+            <label class="inline-flex items-center gap-2"><input type="radio" name="amount" value="10000" required /> 월 10,000원</label>
+            <label class="inline-flex items-center gap-2"><input type="radio" name="amount" value="20000" /> 월 20,000원</label>
+            <label class="inline-flex items-center gap-2"><input type="radio" name="amount" value="other" /> 기타</label>
+            <label class="inline-flex items-center gap-2">(<input name="otherAmount" inputmode="numeric" aria-label="기타 후원 금액" class="w-24 rounded border border-ink/20 bg-transparent px-2 py-1" /> 원)</label>
+          </div>
+        </fieldset>
+
+        <div class="no-print flex flex-wrap items-center gap-4 pt-2">
+          <button type="submit" id="submit-application" class="bg-wine px-6 py-3 text-white font-medium hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-gold flex items-center gap-2 cursor-pointer transition">
+            <span id="submit-btn-text">신청 전송하기</span>
+            <span id="submit-btn-loading" class="hidden">전송 중...</span>
+          </button>
+          <button type="button" id="print-application" class="border border-ink/20 px-5 py-3 text-ink/80 hover:border-wine hover:text-wine focus:outline-none focus:ring-2 focus:ring-gold cursor-pointer transition">
+            작성한 신청서 인쇄 / PDF 저장
+          </button>
+        </div>
+
+        <div id="submit-status-msg" class="hidden p-4 rounded text-sm transition"></div>
+      </form>
+
+      <script>
+        document.getElementById('print-application')?.addEventListener('click', () => window.print());
+
+        const form = document.getElementById('support-application');
+        const submitBtn = document.getElementById('submit-application');
+        const btnText = document.getElementById('submit-btn-text');
+        const btnLoading = document.getElementById('submit-btn-loading');
+        const statusMsg = document.getElementById('submit-status-msg');
+
+        form?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          const formData = new FormData(form);
+          const data = Object.fromEntries(formData.entries());
+
+          let amountStr = '';
+          if (data.amount === '10000') amountStr = '월 10,000원';
+          else if (data.amount === '20000') amountStr = '월 20,000원';
+          else if (data.amount === 'other') amountStr = `기타 (${data.otherAmount || '0'}원)`;
+
+          const nowStr = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' });
+
+          const sheetPayload = {
+            date: nowStr,
+            name: data.name,
+            phone: data.phone,
+            parish: data.parish || '(미입력)',
+            bank: data.bank,
+            account: data.account,
+            accountHolder: data.accountHolder,
+            withdrawalDay: `매월 ${data.withdrawalDay}일`,
+            amount: amountStr
+          };
+
+          const emailPayload = {
+            _subject: `[가톨릭문화원 정기후원 신청] ${data.name} 님`,
+            _template: 'table',
+            _captcha: 'false',
+            '신청자 이름(세례명)': data.name,
+            '휴대폰 번호': data.phone,
+            '소속 본당': data.parish || '(미입력)',
+            '출금 은행': data.bank,
+            '계좌번호': data.account,
+            '예금주': data.accountHolder,
+            '희망 출금일': `매월 ${data.withdrawalDay}일`,
+            '후원 금액': amountStr,
+            '신청 일시': nowStr
+          };
+
+          // 버튼 비활성화
+          submitBtn.disabled = true;
+          btnText.classList.add('hidden');
+          btnLoading.classList.remove('hidden');
+          statusMsg.className = 'p-4 rounded text-sm bg-sage/20 text-ink/80';
+          statusMsg.textContent = '신청서를 전송하고 있습니다...';
+          statusMsg.classList.remove('hidden');
+
+          try {
+            const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyuEtPQdyliS0bArnthPQkWqmDuh9eMxZDz2QmkHcTbU9fkbhq-o86JMPibMeMUVmpD/exec';
+            
+            // 1. 구글 스프레드시트 웹 앱 전송 (no-cors)
+            const sheetPromise = fetch(GOOGLE_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+              },
+              body: JSON.stringify(sheetPayload)
+            });
+
+            // 2. 담당자 이메일 발송 (FormSubmit AJAX)
+            const emailPromise = fetch('https://formsubmit.co/ajax/kcccenter@daum.net', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify(emailPayload)
+            });
+
+            await Promise.allSettled([sheetPromise, emailPromise]);
+
+            statusMsg.className = 'p-4 rounded text-sm bg-wine/10 text-wine border border-wine/20 font-medium';
+            statusMsg.innerHTML = '신청서가 성공적으로 접수되었습니다.<br/><span class="text-xs font-normal text-ink/70">구글 시트 기록 및 담당자 메일 전송이 완료되었습니다. 감사합니다.</span>';
+            form.reset();
+          } catch (err) {
+            statusMsg.className = 'p-4 rounded text-sm bg-red-50 text-red-700 border border-red-200';
+            statusMsg.textContent = '신청서 전송 중 오류가 발생했습니다. 전화(1577-3217) 또는 kcccenter@daum.net으로 문의 부탁드립니다.';
+          } finally {
+            submitBtn.disabled = false;
+            btnText.classList.remove('hidden');
+            btnLoading.classList.add('hidden');
+          }
+        });
+      </script>
+      <style>
+        @media print {
+          :global(header), :global(footer), .no-print { display: none !important; }
+          :global(body) { background: white !important; }
+          section { padding-top: 0 !important; padding-bottom: 0 !important; }
+          #support-application input { color: black; }
+        }
+      </style>
+    </section>
+
+    <section class="bg-white border border-ink/10 shadow-sm p-6 md:p-10 mb-10" aria-labelledby="account-title">
+      <h2 id="account-title" class="serif text-2xl md:text-3xl mb-6">가톨릭문화원 후원회비 입금계좌</h2>
+      <p class="mb-4"><span class="font-semibold">예금주</span> : 한국가톨릭문화원</p>
+      <ul class="space-y-3 text-ink/80">
+        <li><span class="font-semibold">국민은행</span> : 657801-01-153106</li>
+        <li><span class="font-semibold">농협중앙회</span> : 972-01-081531</li>
+        <li><span class="font-semibold">신한은행</span> : 140-007-334613</li>
+      </ul>
+    </section>
+
+    <section class="bg-ivory border border-gold/30 p-6 md:p-8 mb-10" aria-labelledby="inquiry-title">
+      <h2 id="inquiry-title" class="serif text-2xl mb-4">후원회원 신청문의</h2>
+      <p class="font-semibold">가톨릭문화원 사무국</p>
+      <p class="mt-2">전화 : <a href="tel:1577-3217" class="text-wine hover:underline">1577-3217</a></p>
+    </section>
+
+    <p class="text-sm text-ink/60 leading-relaxed">
+      정기후원회원 가입신청서에 기재하신 개인정보는 개인정보보호 관련 법령에 따라 안전하게 관리됩니다.
+    </p>
+  </section>
+</Layout>

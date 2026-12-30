@@ -1,0 +1,8 @@
+/info/map /contact 301
+/introduction/greet /about 301
+/hall/facility /spaces 301
+/hall/* /spaces 301
+/info/schedule /programs 301
+/inquiry/* /contact 301
+/group/* /about 301
+/kidsvideo/* / 301
