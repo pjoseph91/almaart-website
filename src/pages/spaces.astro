@@ -8,11 +8,22 @@ const spaces = [
 ];
 ---
 <Layout title="공간 · 가톨릭문화원 ALMA ART">
-  <section class="max-w-6xl mx-auto px-6 pt-12 md:pt-14 pb-20">
+  <section class="max-w-6xl mx-auto px-6 pt-10 md:pt-14 pb-16 md:pb-20">
     <div class="text-wine text-xs tracking-[0.3em] font-semibold mb-3">SPACES</div>
-    <h1 class="serif text-4xl md:text-5xl mb-4">가톨릭문화원 ALMA ART 아트센터</h1>
-    <p class="text-ink/60 mb-2">부지 5,245m² · 연면적 4,895m² · 지상 2층 지하 1층</p>
-    <p class="text-ink/60 mb-12">건축 <b>김석철</b> (아키반건축도시연구원) · 2013년 개관</p>
+    <h1 class="serif text-3xl md:text-5xl mb-4 leading-tight">가톨릭문화원 ALMA ART 아트센터</h1>
+    <p class="text-ink/60 mb-1 md:mb-2 text-[15px] md:text-base">부지 5,245m² · 연면적 4,895m² · 지상 2층 지하 1층</p>
+    <p class="text-ink/60 mb-8 md:mb-12 text-[15px] md:text-base">건축 <b>김석철</b> (아키반건축도시연구원) · 2013년 개관</p>
+
+    <div class="grid sm:grid-cols-2 gap-4 md:gap-6 mb-10 md:mb-14">
+      <figure>
+        <img src="/images/center-exterior.webp" alt="가톨릭문화원 ALMA ART 아트센터 외관 — 김석철 설계, 2013년 개관" width="420" height="236" class="w-full h-52 md:h-80 object-cover" loading="lazy" />
+        <figcaption class="mt-2 text-xs text-ink/50">아트센터 외관 — 건축가 김석철 설계</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/center-sylvia-hall.webp" alt="실비아홀 내부 — 1층 348석, 2층 108석 총 456석 콘서트홀" width="530" height="350" class="w-full h-52 md:h-80 object-cover" loading="lazy" />
+        <figcaption class="mt-2 text-xs text-ink/50">실비아홀 — 456석 콘서트홀</figcaption>
+      </figure>
+    </div>
 
     <div class="grid md:grid-cols-2 gap-8">
       {spaces.map(s => (
@@ -20,7 +31,7 @@ const spaces = [
           <div class="text-gold text-xs tracking-widest mb-2">{s.tag}</div>
           <div class="flex items-baseline gap-3 mb-4">
             <h2 class="serif text-3xl">{s.name}</h2>
-            <span class="text-ink/40 text-sm">{s.en}</span>
+            <span class="text-ink/50 text-sm">{s.en}</span>
           </div>
           <p class="text-ink/70 leading-relaxed">{s.desc}</p>
         </div>
