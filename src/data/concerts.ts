@@ -1,6 +1,8 @@
 export type Concert = {
   id: string;
   iso: string;
+  time: string;
+  placeShort: string;
   title: string;
   subtitle?: string;
   tags: string[];
@@ -19,6 +21,8 @@ export const concerts: Concert[] = [
   {
     id: 'concert-2027-01-03',
     iso: '2027-01-03',
+    time: '오후 2시',
+    placeShort: '실비아홀',
     title: '김수연의 클래식포유',
     subtitle: '설레임, 다시 희망',
     tags: ['상설공연', '전석 무료'],
@@ -39,6 +43,8 @@ export const concerts: Concert[] = [
   {
     id: 'concert-2027-01-10',
     iso: '2027-01-10',
+    time: '오후 2시',
+    placeShort: '실비아홀',
     title: '겨울, 불꽃을 품은 세 개의 선율',
     subtitle: '',
     tags: ['특별 연주회', '전석 무료'],
@@ -59,6 +65,8 @@ export const concerts: Concert[] = [
   {
     id: 'concert-2027-01-17',
     iso: '2027-01-17',
+    time: '오후 3시~4시',
+    placeShort: '가톨릭문화원',
     title: '류지현 아나운서의 토크콘서트',
     subtitle: '대화가 필요한 순간 — 마음을 잇고 삶을 채우는 소통',
     tags: ['특별 강연'],
